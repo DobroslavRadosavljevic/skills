@@ -62,7 +62,7 @@ bun scripts/codex-image.ts --out assets/mug-cutout.png --image assets/mug.jpg --
 ## Rules
 
 - **Put size and shape in the prompt.** The built-in tool has no size, quality, or format option. Its only inputs are `prompt`, `referenced_image_paths`, `transparent_background`, and `num_last_images_to_include`. Write "square", "wide 16:9", or "tall 9:16 portrait" in the prompt.
-- **Always `gpt-6-luna` at `low` effort.** The script fixes it. There is no model option. A separate image model draws the picture, so a bigger text model costs more and gives the same images (tested: `gpt-6-astra` vs `gpt-6-luna`, same prompt, 3 images each). In the manual fallback, use the same model and effort.
+- **Always `gpt-6-luna` at `low` effort.** The script fixes it. There is no model option. A separate image model draws the picture, so a bigger text model costs more and gives the same images (tested: `gpt-6-astra` vs `gpt-6-luna`, same prompt, 3 images each). `gpt-6-luna` is also the cheapest current model: $0.10 per 1M input tokens, 10 to 20 times less than `gpt-6.1-terra` and `gpt-6.2-sol`. In the manual fallback, use the same model and effort.
 - **Write the full prompt yourself.** The script tells the session to pass the prompt verbatim. Put subject, style, composition, lighting, exact text in quotes, and an avoid list in it. See [references/prompting.md](references/prompting.md).
 - **One asset per prompt.** Use `--n` only for variants of one prompt. Run the script again for a different asset.
 - **Edits:** pass the source with `--image`, say what to change and what to keep. To remove a background, add `--transparent`.

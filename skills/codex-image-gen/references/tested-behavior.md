@@ -2,6 +2,20 @@
 
 Tested on 2026-10-10 with `codex-cli 0.159.3`, ChatGPT login, macOS. Transparent background tested again on 2026-10-13, same CLI. Check `codex --version` and run one image again if the CLI is much newer.
 
+## Recheck on 2026-12-01 (`codex-cli 0.172.0`)
+
+The script worked unchanged. Every flag it uses still exists, and `image_generation` is still `stable` and on. The newest models were tested against the default: one prompt (a robot with a "HELLO" sign), 1 image each, run at the same time. All three images had the same style and correct text.
+
+Prices: OpenAI API Standard tier, per 1M tokens, short context, from https://developers.openai.com/api/docs/pricing.md on 2026-12-01. A ChatGPT login spends plan limits, not dollars, but the ratio between models shows the relative cost.
+
+| Model | Input | Cached input | Output | Input tokens (cached) | Time | About per image at API price |
+| --- | --- | --- | --- | --- | --- | --- |
+| `gpt-6.2-sol` | $2.00 | $0.10 | $10.00 | 59,212 (42,240) | 26 s | $0.039 |
+| `gpt-6.1-terra` | $1.00 | $0.05 | $5.00 | 56,238 (39,168) | 29 s | $0.019 |
+| `gpt-6-luna` | $0.10 | $0.01 | $0.50 | 47,304 (23,296) | 25 s | $0.003 |
+
+`gpt-6-luna` stays the default: about 14 times cheaper than `gpt-6.2-sol`, with the same images. The image model's own cost is the same for all three.
+
 ## How it works
 
 - `codex exec` gives the model a built-in tool (seen as `image_gen__imagegen`). The model writes the tool call; a separate image model draws the picture.
