@@ -40,6 +40,7 @@ These are plain skill folders. Each skill has a `SKILL.md` entrypoint and may in
 | `evlog` | Build, review, debug, configure, or migrate evlog 2.29 wide-event TypeScript logging (CLI map, drains, AI/eve, telemetry). |
 | `explain-like-pr` | Write the PR description (what, why, how, risks, testing) before coding, then build to match it. |
 | `feedsmith` | Feedsmith 3.0.x RSS/Atom/RDF/JSON Feed/OPML parse and generate for TypeScript. |
+| `fxembed` | Read public X/Twitter and Bluesky posts, threads, media, and profiles as JSON with the free FxEmbed API v2 (no key). |
 | `fresh-eyes` | Review your own diff as a strict stranger: leftovers, names, scope creep, missing states. Fix, then report. |
 | `github-actions` | GitHub Actions CI/CD for Bun, TypeScript, and Turborepo: workflow templates, caching, quality gates, OIDC, SHA pinning, and releases. |
 | `grok` | Cursor IDE only: always-on lock to Grok 4.7 (`cursor-grok-4.7-*`, any reasoning effort). Skip in Codex. |

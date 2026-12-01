@@ -1,0 +1,4 @@
+interface:
+  display_name: "FxEmbed"
+  short_description: "Read X/Twitter and Bluesky posts as JSON"
+  default_prompt: "Use $fxembed to read public X/Twitter or Bluesky posts, threads, media, and profiles through the free FxEmbed API."
