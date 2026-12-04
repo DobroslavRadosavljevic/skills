@@ -1,0 +1,4 @@
+interface:
+  display_name: "DataForSEO"
+  short_description: "SEO data via DataForSEO MCP"
+  default_prompt: "Use $data-for-seo with the DataForSEO MCP to get real rankings, keywords, SERPs, and backlinks. Do not guess SEO numbers; check cost first and summarize large responses with a script."

@@ -25,6 +25,7 @@ These are plain skill folders. Each skill has a `SKILL.md` entrypoint and may in
 | `crawlee` | Build, scale, and deploy Crawlee 3.18 scrapers: crawler choice, routers, storage, sessions, proxies, anti-blocking, Docker, Apify, and v4 migration. |
 | `create-durable-plan` | Advanced durable plan packs under `plans/<date-slug>`: graph, contracts, evidence, file recipes. |
 | `d3` | D3.js visualizations: scales, shapes, selections, layouts, geo, and React interop. |
+| `data-for-seo` | Enforce the DataForSEO MCP for SEO data: rankings, keywords, SERPs, competitors, backlinks, and AI search, with cost checks and large-response scripts. |
 | `date-fns` | date-fns v4 date/time math with `@date-fns/tz` and `@date-fns/utc`. |
 | `debug` | Root-cause debugging workflow: reproduce, minimize, rank hypotheses, prove the cause, fix at the root, add a regression check, and hunt sibling bugs. |
 | `decimal-js` | decimal.js v10 arbitrary-precision math, money patterns, and rounding. |
