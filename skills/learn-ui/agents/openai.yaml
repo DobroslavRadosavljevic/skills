@@ -1,0 +1,4 @@
+interface:
+  display_name: "Learn UI"
+  short_description: "Dissect any UI into a measured rebuild spec"
+  default_prompt: "Use $learn-ui to dissect this UI (look, states, behavior, tech, 4× close-ups) and write a spec with replicate and reinterpret plans. Build nothing."

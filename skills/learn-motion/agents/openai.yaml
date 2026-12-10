@@ -1,0 +1,4 @@
+interface:
+  display_name: "Learn Motion"
+  short_description: "Measure any animation frame by frame"
+  default_prompt: "Use $learn-motion to measure this motion frame by frame, fit its curves, and write a motion spec with a rebuild recipe. Build nothing."

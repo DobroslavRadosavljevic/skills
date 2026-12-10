@@ -59,6 +59,8 @@ These are plain skill folders. Each skill has a `SKILL.md` entrypoint and may in
 | `kafka` | Apache Kafka from TypeScript: prefer @platformatic/kafka 2.13 (cooperative-sticky, KIP-848), topics, and delivery semantics. |
 | `kill-legacy` | Remove legacy, deprecated, compatibility-shim, and fallback code paths. |
 | `knip` | Enforce a proper Knip 6.40 setup: minimal config, zero hints, production/strict runs, CI gate, triage, safe auto-fix, and v5 migration. |
+| `learn-motion` | Measure any animation (web, video, GIF, app) frame by frame: DOM probes, 4× and sub-frame close-ups, fitted bezier or spring curves, and a rebuild recipe for CSS, WAAPI, Motion, GSAP or native. |
+| `learn-ui` | Dissect any UI (web, app, video, screenshot) into a measured spec: anatomy, look, every state, behavior, motion, tech stack and shaders, 4× close-ups, cost, and replicate or reinterpret plans. |
 | `legend-state` | Build, review, migrate, and debug Legend-State v3 observable, React, persistence, and sync systems. |
 | `loop` | Implement, review, fix, and repeat until no actionable review issues remain. |
 | `mantine-hooks` | Build, review, debug, migrate, or plan React code with `@mantine/hooks` only. |
