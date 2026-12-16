@@ -100,6 +100,7 @@ These are plain skill folders. Each skill has a `SKILL.md` entrypoint and may in
 | `simplify-layout` | Shorten file and folder names and group related modules so paths stay scannable. |
 | `storybook` | Build, review, debug, configure, migrate, or plan Storybook 10.6 UI workshops, including addon-mcp agent tooling. |
 | `stripe` | Stripe payments and billing with stripe-node 23: Checkout, webhooks, subscriptions, usage, entitlements, Connect, API-version migration, and go-live. |
+| `stylex` | Configure StyleX, build typed components and themes, migrate styles, and diagnose missing production CSS. |
 | `subagents` | Split harder work into safe disjoint lanes and coordinate subagent results. |
 | `supa-review` | Exhaustive code review of git changes (default) or a pointed target, with skill loading and research. |
 | `t3-env` | Type-safe env vars with T3 Env: createEnv, server/client split, Standard Schema, presets. |

@@ -1,0 +1,4 @@
+interface:
+  display_name: "StyleX"
+  short_description: "Set up StyleX, compose styles and debug missing CSS"
+  default_prompt: "Use $stylex to implement a themed component and verify its production CSS."
