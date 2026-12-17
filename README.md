@@ -71,7 +71,7 @@ These are plain skill folders. Each skill has a `SKILL.md` entrypoint and may in
 | `nitro` | Nitro v3 servers (3.0.260903-beta): file routes, route rules, Vite plugin, ocache/storage, and deploy-anywhere presets. |
 | `oxfmt` | Full Oxfmt 0.71 usage guide plus setup, Prettier migration, and CI formatting. |
 | `oxlint` | Full Oxlint 1.86 usage guide plus setup, rules/plugins, type-aware lint, Vite+ lint, and ESLint migration. |
-| `paper` | Paper design canvas via Paper MCP: design, AI images, tokens, exports, and design-to-code. |
+| `paper` | Design in Paper via MCP, sync components and tokens, edit images and shaders, and export assets or code. |
 | `permix` | Type-safe Permix 4.3 permissions: setup/check, SSR, React/Next/Nest, and server middleware. |
 | `phaser` | Phaser 4.2 HTML5 games: scenes, Arcade/Matter, tilemaps, filters, lighting, framework embedding, Spine/rex/Box2D add-ons, performance, and v3-to-v4 migration. |
 | `plain-language` | Always-on ASD-STE100 hard prose (short, active, one word per idea) plus readable naming. |
