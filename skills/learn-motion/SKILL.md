@@ -1,14 +1,20 @@
 ---
 name: learn-motion
 description: >-
-  Dissect any motion or animation until you know it exactly: a website component, a page or route transition, a scroll effect, a video, a GIF, a desktop or phone app. Records it frame by frame, reads the live page's animations, styles and timing with scripts, studies the first and last frames at 4× zoom and under one frame, fits the curves (cubic-bezier or spring), and writes a motion spec with a rebuild recipe for the target stack (CSS, WAAPI, Motion, GSAP, platform animation APIs). Learning only: it builds nothing until the user says so. Use when the user says learn-motion, "study how X animates", "how does this morph work", "what easing is this", "copy this motion", "make it move like <site/app/video>", or points at a reference motion to match.
+  Measure a reference animation exactly before building from it. Use this on your own, without being asked by name, as the first step whenever the user wants to replicate, copy, recreate or match existing motion: "make it move like this", "copy this animation", "same transition as X", "I want that hover effect", or any request to animate something that comes with a reference site, app, video or GIF. Also use when a UI being replicated has motion that carries it, and for "learn-motion", "how does this morph work", "what easing is this". Records it frame by frame, probes the live page, studies it at 4× zoom, fits the curves (cubic-bezier or spring), then writes a motion spec with a recipe for the target stack (CSS, WAAPI, Motion, GSAP, native). If the user asked for a build, build from the spec; if they only asked to learn, stop there. Skip it for new motion with no reference and for fixing the user's own animations.
 ---
 
 # Learn motion
 
-Goal: know a motion so exactly that someone could rebuild it frame for frame. The result is a **motion spec** (what moves, from where to where, on what clock and curve, in what order, how it turns around) plus a **recipe** in the target stack's animation tool. This skill stops there. Build only when the user says so.
+Goal: know a motion so exactly that someone could rebuild it frame for frame. The result is a **motion spec** (what moves, from where to where, on what clock and curve, in what order, how it turns around) plus a **recipe** in the target stack's animation tool. What happens next depends on the request. If the user asked for a build ("copy this animation", "make ours move like that"), that is the go-ahead: finish the spec, build from it without asking again, then compare the two (step 6). If they only asked to learn or asked a question, stop at the spec.
 
 Never guess from one look. A motion that "looks like a fade" is often a scale, a clip and a fade at three different delays. Measure every part.
+
+## Video and sound
+
+When studying a video, use native audiovisual analysis on the actual media first. In Codex, discover Video Understanding. For local MP4 or WebM, pass the absolute path to get_metadata and its returned source_ref to video_view. For an uploaded video, use its media pointer directly. Request frames and audio together when present. Follow next_cursor with the same window and settings through pending audio. Cover the requested interval, revisit rapid changes at higher sampling rates and state any coverage gaps. Stills, optical flow and transcripts are supplementary.
+
+Compare source and result at matching beats with sound before measuring curves. Record onset, acceleration, hold, release and the relation between the visible action, spoken stress and sound tail. Mark silent movement too. Separate actual cuts from motion, and physical movement from camera movement. Never treat a single optical-flow average as perceived pace. Report the sampling method. For an encoded film, omit interactive state tests and avoid inferring sub-frame timing or exact engine curves without evidence.
 
 ## Tools
 
@@ -109,4 +115,4 @@ Write `docs/motion/<name>.md` (or the folder the project uses, or the path the u
 - [ ] Close-up study done, in space (4× and more) and in time (under one frame), with a measured row per detail
 - [ ] Curves fitted and checked against the samples
 - [ ] Recipe for the target stack, with the traps that apply
-- [ ] Nothing built (unless the user asked)
+- [ ] Built from the spec and compared with the reference if the user asked for a build; nothing built if they only asked to learn

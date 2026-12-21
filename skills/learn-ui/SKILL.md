@@ -1,14 +1,20 @@
 ---
 name: learn-ui
 description: >-
-  Dissect any piece of UI until you know it completely: how it looks, how it is built, what it uses under the hood (framework, npm libraries, CSS, canvas, WebGL shaders), every state it has, how it responds to input, how it animates, how it behaves on every size, and its smallest details at 4× zoom. Works on a website component, a whole page, a desktop or phone app, a video, a GIF or a screenshot, for any stack. Writes a UI spec ready to replicate it or to build a better, different take. Learning only: it builds nothing until the user says so. Use when the user says learn-ui, "learn how this is made", "dissect this component", "how did they build X", "what does this use", "reverse-engineer this UI", "study this design", or points at a UI to copy, match or outdo.
+  Study a reference UI closely before building from it. Use this on your own, without being asked by name, as the first step whenever the user wants to replicate, copy, clone, recreate, match, borrow from or outdo an existing UI: "make it look like this", "build this", "something like X's navbar", "same as the screenshot", or any request to build or restyle UI that comes with a reference URL, screenshot, image, video or app. Also use for "learn-ui", "dissect this", "how did they build X", "what does this use". Measures look, layout, every state, behavior, motion, tech stack (framework, libraries, canvas, shaders) and 4× close-up details, then writes a UI spec. If the user asked for a build, build from the spec; if they only asked to learn, stop there. Skip it for new UI with no reference, routine edits to the user's own UI, and screenshots that only show a bug.
 ---
 
 # Learn UI
 
-Goal: know a piece of UI so well that you could rebuild it exactly, or knowingly build something better. The result is a **UI spec**: anatomy, look, every state, behavior, motion, the tech under it, the smallest details, and a plan for a rebuild. This skill stops at the spec. Build only when the user says so, and then say which way they chose: **replicate** (match it) or **reinterpret** (same job, a different and better take).
+Goal: know a piece of UI so well that you could rebuild it exactly, or knowingly build something better. The result is a **UI spec**: anatomy, look, every state, behavior, motion, the tech under it, the smallest details, and a plan for a rebuild. What happens after the spec depends on the request. If the user asked for a build ("replicate this", "make ours look like that"), that is the go-ahead: finish the spec, then build from it without asking again, and say which way you took: **replicate** (match it) or **reinterpret** (same job, a different and better take). If they only asked to learn or asked a question, stop at the spec.
 
 Never guess from one look. A card that "has a shadow" often has a ring, an inner highlight and two shadow layers. Measure every part.
+
+## Recorded interfaces and films
+
+When studying a video, use native audiovisual analysis on the actual media first. In Codex, discover Video Understanding. For local MP4 or WebM, pass the absolute path to get_metadata and its returned source_ref to video_view. For an uploaded video, use its media pointer directly. Request frames and audio together when present. Follow next_cursor with the same window and settings through pending audio. Cover the requested interval, revisit rapid changes at higher sampling rates and state any coverage gaps. Stills, optical flow and transcripts are supplementary.
+
+Check what changes during speech, which controls stay anchored and whether text obscures the action even briefly. Carry timing, hierarchy, material and sound relationships into the spec. Separate observed changes from inferred implementation. Do not invent hover states, technologies or performance measurements from footage.
 
 ## Tools
 
@@ -26,7 +32,7 @@ Write down before you look closer:
 
 - **The target:** the exact URL, app, screen or file, and the viewport(s) it matters on.
 - **The job:** what the UI does for a person, in one sentence.
-- **The goal:** replicate, reinterpret, or only learn. If the user did not say, learn fully and propose both in the spec.
+- **The goal:** replicate, reinterpret, or only learn. Copy, clone, match and "like this" mean replicate; "inspired by" and "better than" mean reinterpret. If the user did not say, learn fully and propose both in the spec.
 - **The target stack:** the project's framework, design system, tokens and animation library, if a rebuild will follow. Read the project's docs and rules for them.
 
 ## 2. Collect every source
@@ -116,4 +122,4 @@ Write `docs/ui-study/<name>.md` (or the folder the project uses, or the path the
 - [ ] Tech stack with evidence, and license notes
 - [ ] Cost measured
 - [ ] Mapping to the target stack, and the replicate and reinterpret plans
-- [ ] Nothing built (unless the user asked)
+- [ ] Built from the spec if the user asked for a build; nothing built if they only asked to learn
