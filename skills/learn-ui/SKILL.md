@@ -6,7 +6,7 @@ description: >-
 
 # Learn UI
 
-Goal: know a piece of UI so well that you could rebuild it exactly, or knowingly build something better. The result is a **UI spec**: anatomy, look, every state, behavior, motion, the tech under it, the smallest details, and a plan for a rebuild. What happens after the spec depends on the request. If the user asked for a build ("replicate this", "make ours look like that"), that is the go-ahead: finish the spec, then build from it without asking again, and say which way you took: **replicate** (match it) or **reinterpret** (same job, a different and better take). If they only asked to learn or asked a question, stop at the spec.
+Goal: know a piece of UI so well that you could rebuild it exactly, or knowingly build something better. The result is a **UI spec**: anatomy, look, every state, behavior, motion, the tech under it, the smallest details, and a plan for a rebuild. What happens after the spec depends on the request. If the user asked for a build ("replicate this", "make ours look like that"), that is the go-ahead: save the spec file first (step 6), then build from it without asking again, and say which way you took: **replicate** (match it) or **reinterpret** (same job, a different and better take). If they only asked to learn or asked a question, stop at the spec.
 
 Never guess from one look. A card that "has a shadow" often has a ring, an inner highlight and two shadow layers. Measure every part.
 
@@ -88,7 +88,11 @@ For a new library, check it first: maintained (recent commits and releases), lic
 
 ## 6. Write the spec
 
-Write `docs/ui-study/<name>.md` (or the folder the project uses, or the path the user names; answer in the chat if the user only asked a question):
+Write `docs/ui-study/<name>.md` inside the project you build in (or the folder the project uses, or the path the user names; answer in the chat if the user only asked a question).
+
+This file is a gate, not an extra: when a build follows, save it before you write the first component file. Measurements that live only in your notes or in the code do not count, because the rebuild is checked against the file and the next person starts from it. For a small component keep it short, but keep every section that applies. If the build proves a value wrong, correct the file too. Give its path in your final answer.
+
+The spec holds:
 
 - **Summary** with screenshots of the key states (paths of the captures).
 - **Anatomy tree** and **look table** (part, size, spacing, color or token, type).
@@ -122,4 +126,5 @@ Write `docs/ui-study/<name>.md` (or the folder the project uses, or the path the
 - [ ] Tech stack with evidence, and license notes
 - [ ] Cost measured
 - [ ] Mapping to the target stack, and the replicate and reinterpret plans
+- [ ] Spec file saved before the first component file, and its path given to the user
 - [ ] Built from the spec if the user asked for a build; nothing built if they only asked to learn
