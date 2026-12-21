@@ -1,6 +1,6 @@
 # Migrating to Hugeicons
 
-Use this when a repo moves from Lucide, Heroicons, Tabler, Phosphor, Feather, or Font Awesome to Hugeicons, or when it still uses the old `hugeicons-react` package.
+Use this when a repo moves from Lucide, Heroicons, Tabler, Phosphor, Feather, or Font Awesome to Hugeicons, when it still uses an old Hugeicons package, or when an upgrade breaks icon imports.
 
 ## Plan
 
@@ -12,28 +12,33 @@ Use this when a repo moves from Lucide, Heroicons, Tabler, Phosphor, Feather, or
 
 ## `@hugeicons/migrate`
 
+Version 0.1.4. Run it from the project root, or pass `--root <path>`.
+
 ```bash
-bunx @hugeicons/migrate scan .
+bunx @hugeicons/migrate scan
 ```
 
 ```bash
-bunx @hugeicons/migrate plan .
+bunx @hugeicons/migrate plan --style stroke
 ```
 
 ```bash
-bunx @hugeicons/migrate apply . --report
+bunx @hugeicons/migrate apply --dry-run --html-report
 ```
 
 ```bash
-bunx @hugeicons/migrate apply . --write --style free
+bunx @hugeicons/migrate -y apply --write --backup
 ```
 
-- `scan` lists detected icon libraries and usage counts.
-- `plan` shows the mappings, the files that will change, and the packages to install.
-- `apply` without `--write` is a dry run. `--report` writes an HTML report. `--style` is `free` (default) or `pro`.
-- `revert` restores from the backup that `apply --write` made.
+- `scan` lists detected icon libraries and usage counts. `plan` shows the mappings and the number of files that change.
+- `apply` writes only with `--write`. Commit first: in a test it did not stop on uncommitted files.
+- `--backup` is off by default. It creates a `hugeicons-migrate-backup-*` folder in the project. Delete that folder when you are done.
+- To undo, run `bunx @hugeicons/migrate -y revert -b <backup-folder>`. Without `-y`, `revert` waits for input and hangs in a script.
+- `apply --write` runs `npm install @hugeicons/core-free-icons` itself. In a project that uses another package manager, remove the `package-lock.json` it creates. Install the renderer yourself: `bun add @hugeicons/react @hugeicons/core-free-icons`.
+- `--style` is `stroke` (default), `solid`, `duotone`, or `auto`. There is no `free` or `pro` value. Solid and duotone need Pro.
+- `--strict` fails on unmapped or ambiguous icons. Global `--report` sets the format: `text`, `json`, or `md`.
 
-It detects Lucide, Font Awesome, Heroicons, Feather, Tabler, and Phosphor. Review every mapping: automatic matches pick a similar icon, not always the one a designer would pick.
+It detects Lucide, Font Awesome, Heroicons, Feather, Tabler, and Phosphor. Review every mapping, including the ones it reports as exact. In a test it mapped `Heading1` to `Heading01Icon`, which is a plain "H" without the number, and `Clock1` to `Clock01Icon`, which does not show one o'clock (`ClockHourOneIcon` does).
 
 ## Manual Lucide Mapping
 
@@ -77,7 +82,9 @@ import { Search01Icon } from "@hugeicons/core-free-icons";
 | `Mail` | `Mail01Icon` |
 | `Sun` / `Moon` | `Sun01Icon` / `MoonIcon` |
 
-The aliases are data, not components, so `<Search />` still fails. You must still wrap them in `HugeiconsIcon`. They are useful as a lookup table and as a temporary bridge. Write the canonical `*Icon` names in finished code, because they match the docs, the MCP search results, and the Pro packages. Not every Lucide name has an alias (for example `Loader2`); search for those.
+The aliases are data, not components, so `<Search />` still fails. You must still wrap them in `HugeiconsIcon`. Write the canonical `*Icon` names in finished code, because they match the docs, the MCP search results, and the Pro packages. Not every Lucide name has an alias (for example `Loader2`); search for those.
+
+Since 4.3 there are also real icons with Lucide-style names, such as `TrashIcon`, `XIcon`, and `MenuIcon`. They are not the same drawings as the aliases without the suffix: `Trash` is `Delete01Icon`, but `TrashIcon` is a separate icon. Pick one family and use it everywhere.
 
 Find what an alias points to:
 
@@ -93,9 +100,16 @@ The package also exports `<Name>FreeIcons` aliases (`AbacusFreeIcons`). Do not u
 - Spinners: Lucide's `Loader2` + `animate-spin` maps to `Loading03Icon` + `animate-spin`. Check that the chosen icon is rotationally symmetric.
 - Lucide `size` and `strokeWidth` props work the same way on `HugeiconsIcon`. Lucide `absoluteStrokeWidth` maps to the same prop name, which only works with a numeric `size`.
 
-## Old `hugeicons-react` Package
+## Old Hugeicons Packages
 
-`hugeicons-react` (0.x) exported one React component per icon. It is replaced by `@hugeicons/react` + `@hugeicons/core-free-icons`:
+The old packages exported one React component per icon:
+
+| Old package | Replace with |
+| --- | --- |
+| `hugeicons-react` | `@hugeicons/react` + `@hugeicons/core-free-icons` |
+| `@hugeicons/react-pro` | `@hugeicons/react` + `@hugeicons-pro/core-*` |
+| `hugeicons-react-native` | `@hugeicons/react-native` + `@hugeicons/core-free-icons` + `react-native-svg` |
+| `@hugeicons/react-native-pro` | `@hugeicons/react-native` + `@hugeicons-pro/core-*` + `react-native-svg` |
 
 ```tsx
 // Before
@@ -108,4 +122,34 @@ import { Home01Icon } from "@hugeicons/core-free-icons";
 <HugeiconsIcon icon={Home01Icon} size={20} />;
 ```
 
-Icon names stay the same, so the change is mechanical: move the import and wrap each usage.
+- Most names stay the same, so the change is mechanical: move the import and wrap each usage.
+- For the old Pro packages, `variant` and `type` become the package: `variant="solid" type="sharp"` is `@hugeicons-pro/core-solid-sharp`. Without them, use `core-stroke-rounded`.
+- Delete the `hugeiconsLicense(...)` call and its import. The license now belongs to the registry setup.
+- Digits that stand alone are now spelled out (`Html5Icon` → `HtmlFiveIcon`, `Sorting19Icon` → `SortingOneNineIcon`), and letter pairs are upper case (`SortingAz01Icon` → `SortingAZ01Icon`). The old Pro spelling `Brecket` is now `Bracket`.
+
+## Exports Renamed in 4.3
+
+Upgrading `@hugeicons/core-free-icons` from 4.2 can fail with `has no exported member`:
+
+| 4.2 name | Current name |
+| --- | --- |
+| `Clock1Icon` … `Clock9Icon` | `ClockHourOneIcon` … `ClockHourNineIcon` |
+| `Clock10Icon`, `Clock11Icon`, `Clock12Icon` | `ClockHour10Icon`, `ClockHour11Icon`, `ClockHour12Icon` |
+| `ArrowDown10Icon`, `ArrowUp10Icon` | `ArrowDownOneZeroIcon`, `ArrowUpOneZeroIcon` |
+| `Calendar1Icon` | `CalendarDateOneIcon` |
+| `CalendarMinus2Icon` | `CalendarMinusIcon` |
+| `CircleSlash2Icon` | `CircleSlashTwoIcon` |
+
+These have only a similar icon, so check the result with the user:
+
+| 4.2 name | Nearest icon |
+| --- | --- |
+| `ArrowDownAzIcon`, `ArrowUpZaIcon` | `ArrowDownAZIcon`, `ArrowUpZAIcon` |
+| `Axis3DIcon`, `FileAxis3DIcon` | `AxisThreeDIcon`, `FileAxisThreeDIcon` |
+| `BookUp2Icon` | `BookUpTwoIcon` |
+| `Building2Icon` | `BuildingIcon` or `Building02Icon` |
+| `CalendarCheck2Icon`, `CalendarPlus2Icon`, `CalendarX2Icon` | `CalendarCheckIcon`, `CalendarPlusIcon`, `CalendarXIcon` |
+| `FlipHorizontal2Icon`, `FlipVertical2Icon` | `FlipHorizontalIcon`, `FlipVerticalIcon` |
+| `Flower2Icon`, `Gamepad2Icon` | `FlowerIcon`, `GamepadIcon` |
+
+`Heading1Icon`, `Heading2Icon`, `Heading4Icon`, `Heading5Icon`, `Heading6Icon`, and `BottleWineIcon` were removed. `Heading01Icon` to `Heading06Icon` are variants of a plain "H", not heading levels.
