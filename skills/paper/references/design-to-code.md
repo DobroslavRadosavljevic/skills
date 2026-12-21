@@ -11,6 +11,8 @@
 - For a rendered page, Snapshot captures editable layers including formatted text. If local capture is blocked, check the page's origin policy for `https://app.paper.design`. For reusable components start from the implementation, styles, stories and real usages. Render the relevant states, resolve inherited CSS, build dependencies first and check the zero-prop preview.
 - For a Figma transfer use clipboard paste for manual import. Before agent import read `figma-import`. Resolve Figma variables, classes, dimensions and fonts to concrete CSS. Map auto layout to flex and verify the imported result against the source. Never pass unresolved external variables.
 - For tokens compare `get_tokens` JSON with `format: "css"` or `"tailwind"` for CSS variables or Tailwind v4 `@theme`. Filter by `types` or `namePattern`. Diff names, roles, units and alias chains. Confirm the intended direction before writing. `create_tokens` takes type/name/value entries. `set_tokens` addresses the full CSS variable name with `value`, `newName` or `delete`. Reference another token via `var(--name)`. Inspect each result and reread the affected subset.
+- For a translucent token color use `color-mix(var(--color-primary) 40%, transparent)`, or an opacity token such as `var(--opacity-muted)` in place of the percentage. It multiplies the color's own opacity.
+- File-scoped results carry a `contentHash` of the file's tokens. If it changes from your last token read and you didn't cause it, someone else edited them. Rerun `get_tokens` before relying on names or values.
 
 ## Link and sync
 

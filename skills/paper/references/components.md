@@ -41,7 +41,7 @@ import Notice from 'paper:components/<componentId>'
 ```
 
 - Destructure optional props with inline types in panel order. Give value and component props defaults. Define main slot defaults in the parameter list so they stay editable. Leave optional extras empty. Spread `style` last on the root. Use one setting per design decision, literal unions for choices and `JSX.Element[]` for collections of layers.
-- Annotate string props in the inline type with `/** @control color */` or `/** @control image */`. Pass token colors through intact. `Paper.Component` requires an imported default. Arbitrary JSON lacks a visual control.
+- Annotate string props in the inline type with `/** @control color */` or `/** @control image */`. Pass token colors through intact. Other tags in that comment refine the control: `@label`, `@option sm Small` (once per enum value), `@placeholder` for text, and `@min`, `@max`, `@step`, `@unit px` for numbers. Start each tag on its own line. Ranges guide the control without limiting values, and units only affect display. `Paper.Component` requires an imported default. Arbitrary JSON lacks a visual control.
 - Only default imports from `paper:components/…` and `paper:shaders/…`. Model states as props. No hooks, DOM, requests, handlers, package imports or stylesheet dependencies. Use HTTPS or data URLs inside components, including supplied props and slots.
 
 ## Edit without losing local work
